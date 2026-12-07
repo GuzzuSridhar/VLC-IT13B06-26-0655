@@ -60,4 +60,16 @@ select 12*(salary+100) from employees;
 
 select 12*(salary+100), 12*salary+100  from employees;
 
+-- column alias
+select first_name, salary, salary*12 from employees;
+select first_name, salary as Monthly_Salary, salary*12 as ANNUAL_SALARY from employees; -- adding alias to column name
+select first_name, salary  Monthly_Salary, salary*12  ANNUAL_SALARY from employees; -- as is optional
+-- if there is a space needed in an alias use ""
+select first_name, salary  "Monthly Salary", salary*12  "Annual Salary" from employees; 
+
+--Concatenate  columns
+select first_name||' '||last_name "Full Name" from employees;
+
+
+
 
