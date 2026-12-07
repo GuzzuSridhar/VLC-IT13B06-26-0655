@@ -83,6 +83,22 @@ select q'<O'Reilly>' from dual;
 
 select first_name || ' '|| last_name || q'['s salary is ]'||salary from employees;
 
+-- list all departments in the employee table
+select department_id from employees;
+-- display unique department id's
+select distinct department_id from employees;
+-- a query can have only one distinct keyword
+select distinct department_id, job_id from employees; -- does not repeat the combination of department id and job id
+
+
+-- null value means no value
+-- any arithmetic operation on a null is always a null
+
+select first_name,salary*commission_pct as comm from employees;
+
+--
+--describe the table
+desc departments; -- display's the structure of the table.
 
 
 
