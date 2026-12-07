@@ -20,3 +20,19 @@ FROM
     
 --display selected columns from a table
 select first_name from employees;
+-- seperate multiple columns with a coma
+select first_name, last_name from employees;
+
+-- dual is a builtin table
+desc dual;
+--one record present
+select * from dual;
+
+--
+select sysdate from dual;
+-- selecting sysdate from employees will result in 107 rows
+--select sysdate from employees;
+
+--
+--dual table for arithmetic
+select 100 *10000 from dual;
