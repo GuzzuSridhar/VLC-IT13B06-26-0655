@@ -13,3 +13,10 @@ from
     employees
 where
     department_id = 110;
+    
+--writing a static condition (always false)
+select * from employees where 1=2;
+--always true
+select * from employees where 1=1;
+
+--Comparision operators
