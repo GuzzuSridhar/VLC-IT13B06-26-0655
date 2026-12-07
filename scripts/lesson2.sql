@@ -68,7 +68,13 @@ select first_name, salary  Monthly_Salary, salary*12  ANNUAL_SALARY from employe
 select first_name, salary  "Monthly Salary", salary*12  "Annual Salary" from employees; 
 
 --Concatenate  columns
-select first_name||' '||last_name "Full Name" from employees;
+select first_name||last_name "Full Name" from employees;
+select first_name||' '||last_name "Full Name" from employees;  -- infuse space in between
+
+-- using string literals
+select first_name || ' '|| last_name || 's '|| ' salary is ' || salary from employees;
+select first_name || ' '|| last_name || '''s '|| ' salary is ' || salary from employees;
+
 
 
 
