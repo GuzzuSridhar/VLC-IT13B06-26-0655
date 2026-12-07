@@ -50,3 +50,14 @@ multiplication
 addition
 subtraction
 */
+
+-- Arithmetic operation on a column in employees
+select first_name, salary from employees;
+select first_name, salary, salary*12 from employees;
+
+select 12*salary+100 from employees;
+select 12*(salary+100) from employees;
+
+select 12*(salary+100), 12*salary+100  from employees;
+
+
