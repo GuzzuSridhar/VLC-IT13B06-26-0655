@@ -12,8 +12,7 @@
 --Show all records (all columns and rows) from a table
 --select * from <table_name>  (* denotes all columns)
 SELECT * from departments;
-SELECT 
-    * 
+SELECT     * 
 FROM 
     employees;
     
@@ -23,7 +22,7 @@ select first_name from employees;
 -- seperate multiple columns with a coma
 select first_name, last_name from employees;
 
--- dual is a builtin table
+-- dual is a built-in table
 desc dual;
 --one record present
 select * from dual;
