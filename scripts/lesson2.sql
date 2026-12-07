@@ -40,3 +40,13 @@ select 100 + 10000 from dual;
 
 -- from version 23 of Oracle, the from clause is optional for dual table
 select 100 + 100;
+
+--operator precedence
+select 10 + 20 / 5 * 2 - 3;
+/*
+from left to right
+division first
+multiplication
+addition
+subtraction
+*/
