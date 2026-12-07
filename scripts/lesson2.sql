@@ -75,6 +75,14 @@ select first_name||' '||last_name "Full Name" from employees;  -- infuse space i
 select first_name || ' '|| last_name || 's '|| ' salary is ' || salary from employees;
 select first_name || ' '|| last_name || '''s '|| ' salary is ' || salary from employees;
 
+-- using the q for handling single quotes
+select q'[O'Reilly]' from dual;
+select q'{O'Reilly}' from dual;
+select q'(O'Reilly)' from dual;
+select q'<O'Reilly>' from dual;
+
+select first_name || ' '|| last_name || q'['s salary is ]'||salary from employees;
+
 
 
 
