@@ -35,4 +35,8 @@ select sysdate from dual;
 
 --
 --dual table for arithmetic
-select 100 *10000 from dual;
+select 100 * 10000 from dual;
+select 100 + 10000 from dual;
+
+-- from version 23 of Oracle, the from clause is optional for dual table
+select 100 + 100;
