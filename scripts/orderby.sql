@@ -23,4 +23,19 @@ select * from employees order by job_id, salary desc, department_id ;
 select first_name, salary*12 as Annual_Salary from employees order by Annual_Salary;
 select first_name, salary*12 as Annual_Salary from employees order by Annual_Salary desc;
 
+-- using the where clause with the order by
+
+/*
+select
+ column1 [as alias_name],
+ column2 [as alias_name], ....
+from 
+    table_name
+where
+    condition[s]
+order by
+    column1 [asc | desc],
+    column2 [asc | desc], .....
+*/
+
 
