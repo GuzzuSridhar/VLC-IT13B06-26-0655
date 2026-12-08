@@ -12,3 +12,15 @@ select * from employees order by salary asc; -- mention that sort is ascending
 -- descending sort
 select * from employees order by first_name desc ; 
 select * from employees order by salary desc; 
+
+--sort on multiple columns
+select * from employees order by department_id , job_id, salary desc;
+-- list the jobs in all department's alphabetically and based on their salaries
+
+select * from employees order by job_id, salary desc, department_id ;
+
+-- sort based on alias
+select first_name, salary*12 as Annual_Salary from employees order by Annual_Salary;
+select first_name, salary*12 as Annual_Salary from employees order by Annual_Salary desc;
+
+
