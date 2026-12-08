@@ -84,5 +84,16 @@ select floor(9.18);
 -- modulus function
 select mod(100,3); -- modulus operator applied i.e. the reminder after division
 
+--absolute function
+select abs(10-90);
+select 10-89;
+
+--conversion functions
+select to_char(998877,'999999.99');
+select to_char(salary,'$99999.99') from employees;
+select to_char(salary,'$000000.00') from employees; -- add leading zero's
+select to_char(salary,'$99,999.99') from employees;
+select to_char(salary,'$000,000.00') from employees; -- add leading zero's
+
 
 
