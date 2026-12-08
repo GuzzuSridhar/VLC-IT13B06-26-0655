@@ -36,3 +36,27 @@ select first_name, salary from employees where salary >= 3200;
 select first_name, salary from employees where salary < 3200;
 --less than equals
 select first_name, salary from employees where salary <= 3200;
+
+--between (and) operator
+select * from employees where salary between 1000 and 9999; -- 1000 and 9999 (values)are inclusive
+
+-- in operator
+select * from employees where department_id in(60,30,50); -- using a OR condition like where dept_id= 60 or dept_id=30..
+
+-- Like operator (2 wildcard pattern matching characters % and _)
+-- % - represents zero or more characters
+-- _ - represents a single character
+
+--examples of using the _
+select last_name from employees where last_name like '___';
+select last_name from employees where last_name like 'L__';
+select last_name from employees where last_name like '__e';
+
+--examples of using the %
+select * from employees where first_name like 'A%';
+select * from employees where first_name like 'Al%';
+select * from employees where first_name like '%a%';
+
+-- find names that have the second character as 'a'
+
+
