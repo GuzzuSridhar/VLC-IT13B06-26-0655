@@ -1,4 +1,4 @@
--- Lesson 4
+-- Lesson 4 and 5
 -- Single row functions
 
 -- character functions
@@ -133,7 +133,32 @@ select to_char(sysdate,'YY');
 
 select to_char(current_timestamp,'HH-MM');-- (1-12)
 select to_char(current_timestamp,'HH-MM AM');-- (1-12)
-select to_char(current_timestamp,'HH24-MM'); (1-23)
+select to_char(current_timestamp,'HH24-MM'); --(1-23)
+
+select first_name || ' has joined on the ' || to_char(hire_date,'fmDDth Month YYYY') as detail from employees;
+
+--Null Values functions
+--NVL
+select first_name, salary, nvl(commission_pct,0) as commission from employees;
+select first_name || ' earns a total of ' || nvl(salary*commission_pct,salary) as total_pay from employees;
+select first_name || ' earns a total of ' || to_char(nvl(salary*commission_pct,salary),'FML99,999.99') as total_pay from employees;
+
+--nvl2
+NVL2(expression1, expression2, expression3)
+-- If expression1 is NOT NULL ? returns expression2.
+-- If expression1 IS NULL ? returns expression3.
+
+select first_name, nvl2(commission_pct,'Eligible','Not Eligible') from employees;
+select first_name || nvl2(commission_pct,' is Eligible for Commission',' is Not Eligible for Commission') from employees;
+
+--nullif
+--NULLIF(expression1, expression2)
+-- If expression1 = expression2 ? Returns NULL.
+-- If expression1 <> expression2 ? Returns expression1.
+-- to avoid divide by zero
+select 10000/0;
+select 10000/nullif(0,0);
+
 
 
 
