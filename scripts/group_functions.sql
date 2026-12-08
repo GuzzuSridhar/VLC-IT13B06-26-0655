@@ -66,7 +66,7 @@ group by
     column_name / position
 having
     condition
-order by
+order byc
     column_name / position
 */
 
