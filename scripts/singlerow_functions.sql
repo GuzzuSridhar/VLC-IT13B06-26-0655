@@ -93,7 +93,16 @@ select to_char(998877,'999999.99');
 select to_char(salary,'$99999.99') from employees;
 select to_char(salary,'$000000.00') from employees; -- add leading zero's
 select to_char(salary,'$99,999.99') from employees;
+select to_char(salary,'FML99,999.99') from employees; -- local currency symbol
 select to_char(salary,'$000,000.00') from employees; -- add leading zero's
+
+-- display negative values
+select to_char(-1234,'999999.99MI')MI_Format;
+select to_char(-1234,'999999.99PR')PR_Format;
+select to_char(-1234,'S999999.99')Sign_Format;
+
+
+
 
 
 
