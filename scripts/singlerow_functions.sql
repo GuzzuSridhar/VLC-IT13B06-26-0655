@@ -163,6 +163,36 @@ select 10000/nullif(0,0);
 --returns the first non null value from the list.
 select first_name,salary, coalesce(salary+(salary*commission_pct),salary+200) as Revised from employees;
 
+--case expression
+-- if-else in programming
+
+select last_name, job_id, salary,
+    case job_id
+        when 'IT_PROG' then 1.1*salary
+        when 'ST_CLERK' then 1.2*salary
+        when 'SA_REP' then 1.3*salary
+    else salary
+    end
+    as Revised_Salary 
+    from employees;
+    
+select last_name, job_id, salary,
+    case 
+        when salary<5000 then 'Low'
+        when salary<10000 then 'AVG'
+        when salary<20000 then 'Good'
+    else 'Excellent'
+    end
+    as Salary_Grade 
+    from employees;    
+    
+--decode
+select first_name, department_id,decode(department_id,
+    10, 'Sales',
+    60, 'Admin',
+    'other_dept') as Dname
+    from employees;
+
 
 
 
