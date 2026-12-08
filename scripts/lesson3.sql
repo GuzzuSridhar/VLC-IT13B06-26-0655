@@ -58,5 +58,9 @@ select * from employees where first_name like 'Al%';
 select * from employees where first_name like '%a%';
 
 -- find names that have the second character as 'a'
+select * from employees where first_name like '_a%';
 
+-- is operator (used with null)
+select * from employees where commission_pct = null; -- will not work as null is not equal to null
+select * from employees where commission_pct is null; 
 
