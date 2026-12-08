@@ -49,6 +49,6 @@ select length('test') - length(replace(translate('test', 'aeiou','&&&&&'),'&',''
 select length('&&str') - length(replace(translate('&str', 'aeiou','&&&&&'),'&',''));
 undefine str;
 
-select first_name, length(first_name) - length(replace(translate(first_name, 'aeiou','&&&&&'),'&','')) Vovels from employees; 
+select first_name, length(first_name) - length(replace(translate(first_name, 'aeiou','&&&&&'),'&','')) Vowels from employees; 
 
 
