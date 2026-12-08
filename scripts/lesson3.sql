@@ -73,3 +73,14 @@ select * from employees where department_id = 100 and department_id = 60; -- syn
 select * from employees where department_id = 100 or salary > 8000;
 select * from employees where department_id = 100 or department_id = 60 or department_id = 90;  -- can be replaced with the in operator
 select * from employees where department_id in (100,60, 90);
+
+--not  operator
+select * from employees where not department_id = 90; -- use department_id != 90 instead
+-- not is meant to be used with combination of IN, BETWEEN and IS operators
+select * from employees where department_id NOT in (100,60, 90);
+select * from employees where commission_pct is NOT null; 
+select * from employees where salary NOT between 1000 and 10000; -- 1000 and 100000 not inclusive
+
+
+
+
