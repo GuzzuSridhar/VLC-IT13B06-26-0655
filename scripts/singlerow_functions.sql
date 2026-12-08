@@ -49,6 +49,15 @@ select length('test') - length(replace(translate('test', 'aeiou','&&&&&'),'&',''
 select length('&&str') - length(replace(translate('&str', 'aeiou','&&&&&'),'&',''));
 undefine str;
 
-select first_name, length(first_name) - length(replace(translate(first_name, 'aeiou','&&&&&'),'&','')) Vowels from employees; 
+select first_name, length(first_name) - length(replace(translate(lower(first_name), 'aeiou','&&&&&'),'&','')) Vowels from employees; 
+select first_name, length(first_name) - length(replace(translate(first_name, 'aeiouAEIOU','&&&&&'),'&','')) Vowels from employees; 
+
+-- Ascii
+select ascii('A');
+--chr
+select chr(65);
+
+--sound based matching
+select * from employees where soundex(last_name) = soundex('Smyth'); -- searches with pronunciation.
 
 
