@@ -64,3 +64,12 @@ select * from employees where first_name like '_a%';
 select * from employees where commission_pct = null; -- will not work as null is not equal to null
 select * from employees where commission_pct is null; 
 
+--logical operators
+-- and operator
+select * from employees where department_id = 100 and salary > 8000;
+select * from employees where department_id = 100 and department_id = 60; -- syntantically correct but not logically 
+
+--or operator
+select * from employees where department_id = 100 or salary > 8000;
+select * from employees where department_id = 100 or department_id = 60 or department_id = 90;  -- can be replaced with the in operator
+select * from employees where department_id in (100,60, 90);
