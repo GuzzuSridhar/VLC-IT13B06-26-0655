@@ -31,3 +31,13 @@ from
 group by department_id;
 
 -- in the above query the department_id is called a group by column and rest are group functions
+
+-- group by multiple columns
+select 
+    department_id, job_id,
+    sum(salary) as "SUM"
+from 
+    employees 
+group by department_id, job_id
+order by department_id, job_id;
+    
