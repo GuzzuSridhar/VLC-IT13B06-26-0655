@@ -17,3 +17,17 @@ select max(hire_date) from employees;
 
 -- using distict with count
 select count(distinct department_id) from employees; -- ignores the repeat count
+
+--grouping the data by using the group by clause
+select 
+    department_id, 
+    sum(salary) as "SUM", 
+    round(avg(salary)) as "AVG", 
+    max(salary) as "MAX", 
+    min(salary) as "MIN" ,
+    count(salary) as "Count"
+from 
+    employees
+group by department_id;
+
+-- in the above query the department_id is called a group by column and rest are group functions
