@@ -44,3 +44,11 @@ select translate('12345' , '123', 'abc'); -- character to character mapping
 select translate('123453' , '123', 'abc');
 select replace('123453' , '123', 'abcd'); -- looks for substring and not character mapping
 
+
+select length('test') - length(replace(translate('test', 'aeiou','&&&&&'),'&',''));  -- vowels
+select length('&&str') - length(replace(translate('&str', 'aeiou','&&&&&'),'&',''));
+undefine str;
+
+select first_name, length(first_name) - length(replace(translate(first_name, 'aeiou','&&&&&'),'&','')) Vovels from employees; 
+
+
