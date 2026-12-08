@@ -40,4 +40,38 @@ from
     employees 
 group by department_id, job_id
 order by department_id, job_id;
+
+-- having clause (to limit the group data)
+select
+    department_id,
+    sum(salary) 
+from 
+    employees
+group by 
+    department_id
+having 
+    max(salary) > 10000;
+    
+-- current syntax learnt
+
+/*
+select
+    column 1 [alias],
+    column 2 [alias], ....
+from 
+    table_name
+where 
+    condition
+group by
+    column_name / position
+having
+    condition
+order by
+    column_name / position
+*/
+
+--
+--nesting group functions
+select round(max(avg(salary))) from employees group by department_id;
+
     
