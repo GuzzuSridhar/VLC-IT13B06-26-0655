@@ -10,3 +10,37 @@ select initcap(first_name) from employees;
 -- usage
 select * from employees where last_name = 'king'; -- case sensitive search
 select * from employees where lower(last_name) = 'king'; -- case insensitive search
+
+-- length function (returns the number of characters)
+select first_name, length(first_name) from employees;
+-- instr function
+select first_name, instr(first_name,'a') from employees;
+select first_name, instr(lower(first_name),'a') from employees; -- nesting of fuctions
+select * from employees where instr(lower(first_name),'a') = 0;
+--substr function
+select substr(first_name,1,3) from employees;
+select substr(first_name,3) from employees; -- ignore the second param and the rest of the string is returned start from 3.
+select lower(substr(first_name,1,4))||employee_id from employees; -- create some temp id's
+
+-- padding functions
+select first_name, lpad(first_name,20,'*') from employees;
+select first_name, lpad(first_name,20,' ') from employees;
+select first_name, rpad(first_name,20,'*') from employees;
+select first_name, rpad(first_name,20,' ') from employees;
+
+-- trimming functions
+select trim('   Oracle Sql  '); -- trims spaces from both ends
+select length('   Oracle Sql  '), length(trim('   Oracle Sql  ')); -- proof
+
+select ltrim('***Oracle','*') ; -- trim the left
+select rtrim('Oracle***','*') ;-- trim the right
+
+-- concatenation
+select concat(first_name, last_name) from employees;
+select concat(concat(first_name,' '), last_name) as "Full Name" from employees;
+
+--translate
+select translate('12345' , '123', 'abc'); -- character to character mapping
+select translate('123453' , '123', 'abc');
+select replace('123453' , '123', 'abcd'); -- looks for substring and not character mapping
+
