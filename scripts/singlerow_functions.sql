@@ -66,6 +66,23 @@ select round(123.456,2) as dec_round;
 select round(123.56,0) as integer_round;
 select round(123.56) as integer_round; -- ignored second parameter is considered as zero
 select round(123.56,-1) as tens_round;
-select round(123.56,-2) as hundreds_round;
+select round(153.56,-2) as hundreds_round;
+select round(salary*commission_pct,-2) from employees where commission_pct is not null;
+
+--truncate function
+select trunc(123.4588886,3) as dec_trunc;
+select trunc(123.4588886,0) as dec_trunc;
+select trunc(123.4588886) as dec_trunc;
+select trunc(123.4588886,-1) as tens_trunc;
+select trunc(193.4588886,-2) as hundreds_trunc;
+
+--ceil function
+select ceil(9.18);
+--floor function
+select floor(9.18);
+
+-- modulus function
+select mod(100,3); -- modulus operator applied i.e. the reminder after division
+
 
 
