@@ -159,7 +159,9 @@ select first_name || nvl2(commission_pct,' is Eligible for Commission',' is Not 
 select 10000/0;
 select 10000/nullif(0,0);
 
-
+--coalesce function
+--returns the first non null value from the list.
+select first_name,salary, coalesce(salary+(salary*commission_pct),salary+200) as Revised from employees;
 
 
 
