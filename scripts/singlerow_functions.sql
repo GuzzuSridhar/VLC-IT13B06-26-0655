@@ -101,6 +101,43 @@ select to_char(-1234,'999999.99MI')MI_Format;
 select to_char(-1234,'999999.99PR')PR_Format;
 select to_char(-1234,'S999999.99')Sign_Format;
 
+--Date functions
+select sysdate; -- servers timezone
+select current_date; --clients session time zone
+select current_timestamp as server_date, systimestamp as local_date;
+
+select dbtimezone;
+select sessiontimezone;
+
+select current_timestamp as server_date, systimestamp as local_date;
+
+--arithmetic operations on dates
+select hire_date, trunc((sysdate-hire_date),0) as "#days" from employees;
+select hire_date, trunc((sysdate-hire_date),0) as "#days", trunc((sysdate-hire_date)/7) as "#weeks" from employees;
+
+select add_months(sysdate,12);
+select next_day(sysdate,'saturday');
+
+select add_months(hire_date,12) as "First_Increment" from employees;
+
+-- date conversion
+select to_char(sysdate,'DD'); -- day
+select to_char(sysdate,'D'); -- day of week (numeric)
+select to_char(sysdate,'Day'); -- day of week
+select to_char(sysdate,'Dy'); -- day of week
+select to_char(sysdate,'MM'); --Numeric Month
+select to_char(sysdate,'MON'); --abbr Month
+select to_char(sysdate,'MONTH'); -- Month
+select to_char(sysdate,'YYYY'); 
+select to_char(sysdate,'YY'); 
+
+select to_char(current_timestamp,'HH-MM');-- (1-12)
+select to_char(current_timestamp,'HH-MM AM');-- (1-12)
+select to_char(current_timestamp,'HH24-MM'); (1-23)
+
+
+
+
 
 
 
