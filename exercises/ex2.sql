@@ -1,3 +1,4 @@
+/*
 Display all employee first names in uppercase.
 Display all employee last names in lowercase.
 Display employee first names with the first letter capitalized and remaining letters in lowercase.
@@ -30,3 +31,4 @@ Display salaries with a currency symbol using TO_CHAR.
 Convert the string '25000' into a number and multiply it by 2.
 Convert the string '15-DEC-2025' into an Oracle DATE using TO_DATE.
 Display employee IDs as character strings using TO_CHAR.
+*/
