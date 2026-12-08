@@ -24,6 +24,12 @@ select first_name, salary*12 as Annual_Salary from employees order by Annual_Sal
 select first_name, salary*12 as Annual_Salary from employees order by Annual_Salary desc;
 
 -- using the where clause with the order by
+select * from employees where department_id = 50 order by department_id , job_id, salary desc;
+
+-- order by column position
+select first_name, salary from employees order by 2; -- ordered by first column
+select first_name, salary from employees order by 1; -- ordered by second column
+
 
 /*
 select
@@ -37,5 +43,6 @@ order by
     column1 [asc | desc],
     column2 [asc | desc], .....
 */
+
 
 
