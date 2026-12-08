@@ -60,4 +60,12 @@ select chr(65);
 --sound based matching
 select * from employees where soundex(last_name) = soundex('Smyth'); -- searches with pronunciation.
 
+--Number functions
+-- round function
+select round(123.456,2) as dec_round;
+select round(123.56,0) as integer_round;
+select round(123.56) as integer_round; -- ignored second parameter is considered as zero
+select round(123.56,-1) as tens_round;
+select round(123.56,-2) as hundreds_round;
+
 
