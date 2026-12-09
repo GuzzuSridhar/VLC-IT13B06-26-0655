@@ -114,5 +114,34 @@ from
     employees worker join employees manager
 on worker.manager_id = manager.employee_id;
 
+-- Outer join
+-- Left outer join
+select 
+    e.last_name, e.department_id, d.department_name
+from 
+    employees e left outer join departments d
+on e.department_id = d. department_id;
+
+-- right outer join
+select 
+    e.last_name, e.department_id, d.department_name
+from 
+    employees e right outer join departments d
+on e.department_id = d. department_id;
+
+-- full outer join
+select 
+    e.last_name, e.department_id, d.department_name
+from 
+    employees e full outer join departments d
+on e.department_id = d. department_id;
+
+
+-- making a meaning full report on employees and departments
+select 
+    nvl(e.last_name,'Not Assigned'), nvl(e.department_id,000), nvl(d.department_name, 'Not Assigned')
+from 
+    employees e full outer join departments d
+on e.department_id = d. department_id;
 
 
