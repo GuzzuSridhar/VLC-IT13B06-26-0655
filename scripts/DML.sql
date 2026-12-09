@@ -83,3 +83,17 @@ update dept set location_id = 100; --updates all records in the table as there i
 
 update dept set location_id = 100 where department_id >100;extract names and numbers --updates all records in the table satisfied by the where clause
 
+-- update all the below avg salaries to the avg
+
+update emp set salary = (select avg(salary) from employees);
+
+-- delete statement
+-- syntax
+/*
+delete [from] table_name [where clause];
+*/
+
+delete emp; -- deletes all records
+
+delete from emp where employee_id = 100; -- delete specific records
+
