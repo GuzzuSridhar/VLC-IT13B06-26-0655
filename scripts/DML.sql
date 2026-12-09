@@ -97,3 +97,7 @@ delete emp; -- deletes all records
 
 delete from emp where employee_id = 100; -- delete specific records
 
+truncate table emp; -- DDL statement auto commit (Clears all records)
+truncate table dept; -- 
+
+
