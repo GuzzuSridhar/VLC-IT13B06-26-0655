@@ -19,5 +19,15 @@ from
 where 
     e.job_id = j.job_id;
 
+-- using more than 2 tables in a join
+
+select 
+    first_name, last_name, department_name , job_title
+from 
+    employees e, departments d, jobs j
+where
+    e.department_id = d.department_id
+    and
+    e. job_id = j.job_id;c
 
 
