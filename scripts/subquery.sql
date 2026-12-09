@@ -54,3 +54,50 @@ select DEPARTMENT_ID, department_name
 
 -- inner subquery should never return a null when in a IN operator from outer query (if so outer query shows no records)
 
+-- subquery that does not return a value
+select * from employees where salary > (select salary from employees where lower(first_name) = 'abc');
+
+-- Any Clause
+-- Applies an OR operator to the search
+
+select 
+    first_name, salary
+from 
+    employees
+where 
+    salary > any 
+        (select salary from employees where department_id = 50)
+        order by salary; -- all salaries greater than 2100
+select 
+    first_name, salary
+from 
+    employees
+where 
+    salary < any 
+        (select salary from employees where department_id = 50)
+        order by salary; -- all salaries less than 8200
+    
+select salary from employees where department_id = 60 order by 1 desc;
+
+-- ALL clause
+-- uses the AND operator to search
+
+select 
+    first_name, salary
+from 
+    employees
+where 
+    salary > all 
+        (select salary from employees where department_id = 60)
+        order by salary; -- all salaries greater than 9000
+        
+select 
+    first_name, salary
+from 
+    employees
+where 
+    salary < all 
+        (select salary from employees where department_id = 60)
+        order by salary; -- all salaries less than 4200
+
+
