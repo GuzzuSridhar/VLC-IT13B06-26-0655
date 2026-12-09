@@ -2,6 +2,7 @@
 
 -- create a temporary table to practice DML statements
 create table emp as select * from employees where 1=2; -- copies only the structure
+create table dept as select * from departments where 1=2;
 
 Desc emp;
 
@@ -15,5 +16,46 @@ VALUES
 (100, 'Sridhar', 'Guzzu', 'sg@test.com', 123456789, TO_DATE('2023-12-13 12:44:24', 'YYYY-MM-DD HH24:MI:SS'), 
 'mgr', 5000, null, null, null);
 
+INSERT 
+INTO 
+"SQLSTUDENT10"."EMP" 
+VALUES 
+(110, 'James', 'Guzzu', 'sg@test.com', 123456789, TO_DATE('2023-12-13 12:44:24', 'YYYY-MM-DD HH24:MI:SS'), 
+'mgr', 5000, null, null, null);
+
 -- syntax
 insert into <table_name> [(column_list)] values (val1, val2,....);
+
+-- insert only into mandatory columns
+insert into 
+emp 
+(last_name, email,hire_date, job_id) 
+values 
+('someone','someone@test.com',TO_DATE('2023-12-13 12:44:24', 'YYYY-MM-DD HH24:MI:SS'),'test');
+
+insert into 
+emp 
+(last_name, email,hire_date, job_id) 
+values 
+('someone','someone@test.com',sysdate,'test');
+
+insert into 
+emp 
+(last_name, email,hire_date, job_id) 
+values 
+('someone','someone@test.com',to_date('09-12-2026','DD-MM-YYYY'),'test');
+
+-- insert with column list
+    -- you can change the order of columns and select the required columns
+-- insert without a column list
+    -- follow the default column sequence
+    
+desc dept;
+
+-- insert multiple records in one insert
+insert into 
+dept(department_id, department_name) 
+values
+(10,'Sales'),
+(20,'mktg'),
+(30,'Admin');
