@@ -144,4 +144,8 @@ from
     employees e full outer join departments d
 on e.department_id = d. department_id;
 
+-- cross join ( without a join condition) also called as cartesian product
+select d.department_name, j.job_title from departments d cross join jobs j;
+
+
 
