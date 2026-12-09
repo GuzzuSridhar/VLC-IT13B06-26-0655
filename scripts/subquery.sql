@@ -37,3 +37,20 @@ select country_id from countries where region_id = 30; -- JP, CN,IN,SG,KW,IL,ML
 select location_id from locations where country_id in ('JP','CN','IN','SG','KW','IL','ML');-- 1200,1300,2000,2100,2300
 select department_id from departments where location_id in (1200,1300,2000,2100,2300);
 
+-- show all the departments which employ staff
+select DEPARTMENT_ID, department_name 
+    from departments 
+        where DEPARTMENT_ID  in 
+            (select distinct department_id 
+                from employees 
+                    where DEPARTMENT_ID is not null);
+-- show all the departments which do not employ staff
+select DEPARTMENT_ID, department_name 
+    from departments 
+        where DEPARTMENT_ID  not in 
+            (select distinct department_id 
+                from employees 
+                    where DEPARTMENT_ID is not null);
+
+-- inner subquery should never return a null when in a IN operator from outer query (if so outer query shows no records)
+
