@@ -31,7 +31,9 @@ where
     (select region_id from regions where lower(region_name) = 'americas' )
     )));
 
+-- decipher the steps (inner most squbquery first)
 select region_id from regions where lower(region_name) = 'asia' ; -- 30
 select country_id from countries where region_id = 30; -- JP, CN,IN,SG,KW,IL,ML
 select location_id from locations where country_id in ('JP','CN','IN','SG','KW','IL','ML');-- 1200,1300,2000,2100,2300
 select department_id from departments where location_id in (1200,1300,2000,2100,2300);
+
