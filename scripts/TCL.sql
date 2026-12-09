@@ -25,7 +25,7 @@ savepoint after_third_rec;
 insert into emp (last_name, email, hire_date, job_id) values ('test4','test@test.com',to_date('10-12-2024','DD-MM-YYYY'),'test');
 savepoint after_fourth_rec;
 
--- only a rollback to the savepoint is allowed
+-- only a rollback to the savepoint is allowed no commit to a savepoint
 -- only statements allowed are
 -- commit (commits all 4 inserts)
 -- rollback (rollback all 4 inserts)
