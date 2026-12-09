@@ -85,5 +85,34 @@ from
 on (e.department_id = d.department_id)
 and e.manager_id = 114;
 
+
+-- optimization
+-----------------------------------------------
+explain plan for
+select 
+    first_name, job_title 
+from employees e 
+join jobs j
+on e.job_id = j.job_id;
+
+SELECT *
+FROM TABLE(DBMS_XPLAN.DISPLAY);
+-------------------------------------------------
 -- self join
+
+-- display employee names and their manager names using self join
+
+select
+        worker.first_name Employee, manager.first_name as Manager
+from 
+    employees worker join employees manager
+on worker.manager_id = manager.employee_id;
+
+select
+        worker.first_name || ' Reports to ' || manager.first_name as Manager
+from 
+    employees worker join employees manager
+on worker.manager_id = manager.employee_id;
+
+
 
