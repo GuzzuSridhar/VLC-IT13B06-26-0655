@@ -59,3 +59,27 @@ values
 (10,'Sales'),
 (20,'mktg'),
 (30,'Admin');
+
+-- insert with a select statement
+insert into 
+dept(department_id, department_name) select department_id, department_name from departments;
+
+-- finalize the insertion (all DML need this)
+-- commit; -- to save permanently
+-- rollback; -- to revert the insertion
+
+rollback;
+
+commit;
+
+-- update statement
+
+--syntax
+/*
+update <table_name> set column_name=<value>[, column_name=<value>,...] [where clause];
+*/
+
+update dept set location_id = 100; --updates all records in the table as there is no where clause
+
+update dept set location_id = 100 where department_id >100;extract names and numbers --updates all records in the table satisfied by the where clause
+
