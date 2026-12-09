@@ -99,5 +99,13 @@ where
     salary < all 
         (select salary from employees where department_id = 60)
         order by salary; -- all salaries less than 4200
+        
+-- muti column subquery
+select first_name, last_name, department_id from employees where (department_id,job_id) in 
+(select department_id,job_id from employees where employee_id in(100,101));
+select department_id,job_id from employees where employee_id in(100,101);
+
+-- subquery in the from clause
+select last_name from (select last_name,first_name from employees) order by 1 desc;
 
 
