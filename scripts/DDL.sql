@@ -193,6 +193,17 @@ drop table dept; -- not allowed if there are references in child tables
 
 --ignoring the constraints permanently and drop the table. Allowing the child table to exist on its own
 drop table dept cascade constraints;
+
+-- purge command to delete tables permanently
+drop table <table_name> purge; -- removes permanently (no undo possible)
+
+show recyclebin;
+purge recyclebin; -- remove all tables in the bin
+
+purge table char_test; -- remove individual table from bin
+
+
+
         
 
 
