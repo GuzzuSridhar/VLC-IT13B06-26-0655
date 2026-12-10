@@ -118,8 +118,9 @@ create table dept(
 
 -- see the constraints in the users schema
 desc user_constraints;
-select constraint_name, constraint_type, search_condition from user_constraints where lower(table_name) = 'emp'; 
+desc user_cons_columns;
 
+select constraint_name, constraint_type, search_condition from user_constraints where lower(table_name) = 'emp'; 
 select constraint_name, constraint_type from user_constraints where lower(table_name) = 'emp'; 
 
 -- the system assigns a name to constraint if unnamed
@@ -135,5 +136,7 @@ drop table dept;
 -----------------
 desc user_tables;
 select table_name from user_tables;
+
+
 
 
