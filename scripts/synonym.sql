@@ -21,3 +21,13 @@ grant select on students to sqlstudent09;
 desc sqlstudent10.students;
 create synonym stud for sqlstudent10.students;
 
+-- no alter statement
+--instead use the 'create or replace synonym <synonym_name> for <table_name>'
+
+-- dictionary
+
+desc user_synonyms;
+
+drop synonym stud;
+
+
