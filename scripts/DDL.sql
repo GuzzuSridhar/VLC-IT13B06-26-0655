@@ -1,5 +1,6 @@
 --DDL (Data Definition Language)
 -- CREATE ALTER DROP
+-- All DDL statement issue a commit immplicitly
 
 -- Create Statement
 -- Used to create Database objects
@@ -119,6 +120,8 @@ create table dept(
 -- see the constraints in the users schema
 desc user_constraints;
 desc user_cons_columns;
+desc user_tables;
+select table_name from user_tables;
 
 select constraint_name, constraint_type, search_condition from user_constraints where lower(table_name) = 'emp'; 
 select constraint_name, constraint_type from user_constraints where lower(table_name) = 'emp'; 
@@ -130,12 +133,33 @@ insert into dept values(10,'Sales');
 -- insert employee
 insert into emp values(100, 'John', 'test@t.c',1000,20);
 
+-----------------
+-- Alter table statements
+    -- add columns to existing table
+        alter table emp add (comm number(3));
+        desc emp;
+    -- modify existing columns (change column's datatype, size, default value)
+        alter table emp modify (ename char(25)); 
+        alter table emp modify (ename number); -- will not apply if there is data in the column
+        
+        alter table emp modify (email varchar2(100));
+        
+        alter table emp modify(comm default 0);
+    
+    
+        
+        
+        
+        
+        
+--------------------------
+
+-- drop statement
 drop table emp;
 drop table dept;
+        
 
------------------
-desc user_tables;
-select table_name from user_tables;
+
 
 
 
