@@ -131,7 +131,21 @@ select constraint_name, constraint_type from user_constraints where lower(table_
 -- insert department
 insert into dept values(10,'Sales');
 -- insert employee
-insert into emp values(100, 'John', 'test@t.c',1000,20);
+insert into emp values(101, 'John',1001,20);
+
+----------------------
+-- create composite constraints
+-- always created at table level
+create table test_composite(id number, name varchar2(10), constraint comp_key primary key(id,name));
+
+-- combination of the columns values is not allowed
+desc test_composite;
+
+rollback;
+
+insert into test_composite values
+(10,'abc');
+
 
 -----------------
 -- Alter table statements
@@ -145,18 +159,40 @@ insert into emp values(100, 'John', 'test@t.c',1000,20);
         alter table emp modify (email varchar2(100));
         
         alter table emp modify(comm default 0);
+        
+    -- rename columns
+        alter table emp rename column comm to bonus;
+        
+    -- drop columns
+        alter table emp drop column bonus;
+        
+    --mark columns as unused
+        alter table emp set unused (email); -- can also mark multiple columns
+        -- the columns is no longer allowed in query or DML operations
+        select ename, email from emp;
+        --drop unused columns
+        alter table emp drop unused columns;
     
-    
+    -- add constraints
+        alter table dept add constraint chk_dno check (deptno > 0);
+    -- drop constraints
+        alter table dept drop constraints chk_dno;
         
-        
-        
-        
+    -- mark table as read only
+        alter table dept read only;
+        -- no DML allowed
+        insert into dept values(20,'Admin');
+        -- allow write
+        alter table dept read write;
         
 --------------------------
 
 -- drop statement
 drop table emp;
-drop table dept;
+drop table dept; -- not allowed if there are references in child tables
+
+--ignoring the constraints permanently and drop the table. Allowing the child table to exist on its own
+drop table dept cascade constraints;
         
 
 
