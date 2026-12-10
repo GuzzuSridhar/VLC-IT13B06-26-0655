@@ -28,3 +28,18 @@ to <user>
 */
 
 
+-- revoke 
+/*
+revoke 
+privilege | all
+on <object>
+from <user>
+*/
+
+revoke all on students from sqlstudent02;
+revoke all on students from sqlstudent03;
+revoke all on students from sqlstudent04;
+
+-- dict
+desc user_tab_privs;
+
