@@ -23,3 +23,10 @@ commit;
 
 --Step 5 
 select * from temp_tab; -- table will be empty
+
+-- Private Temporary Table
+-- name has to sttart with ora$ptt
+create private temporary table ora$ptt_tab (id number) on commit drop definition;
+
+insert into ora$ptt_tab values(100); 
+commit;
