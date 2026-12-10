@@ -57,3 +57,15 @@ select * from char_test;
 select char_col, length(char_col), var_col, length(var_col) from char_test;
 
 drop table char_test;
+
+----------------------------------------------------
+-- table with boolean Types
+create table test_bool
+(id number, b1 boolean, b2 boolean);
+
+-- insert booleans
+insert into TEST_BOOL values (1,'true', 'false'),(2,'yes', 'no'),(3,'y', 'n'); 
+
+select * from test_bool;
+
+
