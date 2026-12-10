@@ -1,6 +1,6 @@
 -- (Data) Dictionary
 
--- Meta data
+-- Meta data (read only)
 
 desc dictionary;
 select count(*) from dictionary;
@@ -32,6 +32,17 @@ comment on table students is 'student information';
 -- read comment
 desc user_tab_comments;
 select comments from user_tab_comments where upper(table_name) = 'STUDENTS';
+
+-- comments on columns (comment is a DDL statement)
+comment on column students.major is 'Students Major subject of study.';
+-- read comment
+desc user_col_comments;
+select comments from user_col_comments where lower(table_name) = 'students' and lower(column_name) = 'major';
+
+-- other db objects
+desc user_views;
+desc user_sequences;
+desc user_synonyms;
 
 
 
