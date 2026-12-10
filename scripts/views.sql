@@ -29,4 +29,28 @@ where
     
 select * from emp_reg_list;
 
--- 
+-- view with alias names in the query
+-- cannot perform DML
+create or replace view emp_alias_view as
+select first_name || ' ' || last_name as "Full_name", salary*12 as "Annual_Salary" from employees;
+
+desc emp_alias_view;
+
+------------------
+-- read only views
+create or replace view read_view as
+select employee_id, first_name,hire_date from employees where department_id = 10
+with read only;
+
+-- dict
+desc user_views;
+select view_name from user_views;
+select text from user_views where lower(view_name) = 'stud_view'; -- get the select statement associated with the view.
+
+
+-- drop all views
+drop view emp_alias_view;
+drop view emp_reg_list;
+drop view stud_view;
+drop view read_view;
+drop view EMP_DETAILS_VIEW;
