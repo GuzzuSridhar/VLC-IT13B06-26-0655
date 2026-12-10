@@ -68,4 +68,72 @@ insert into TEST_BOOL values (1,'true', 'false'),(2,'yes', 'no'),(3,'y', 'n');
 
 select * from test_bool;
 
+drop table test_bool;
+
+----------------------------------------
+
+-- default for booleans
+create table test_null(id number, name varchar2(20) default on null for insert and update 'Missing Info');
+insert into test_null values(1,null),(3,'test');
+select * from test_null;
+
+drop table test_null;
+
+---------------------------------------------
+
+--Constraints
+/*
+    Primary Key
+        1. A table can have only one primary key
+        2. Can be applied to on or more columns
+        3. Applies a UNIQUE and NOT NULL constraints to the column
+    Unique
+    Not Null
+    Check
+    Foreign Key
+    
+1. the constraints can be added in create or alter statements
+*/
+
+-- Drop emp and dept tables
+drop table emp;
+drop table dept;
+
+-- create emp table with constraints
+create table emp (
+    emp_id number constraint emp_pk primary key, 
+    ename varchar2(25) not null,
+    email varchar2(50) unique,
+    salary number(8,2) check(salary >1000),
+    deptno number(2) references dept(deptno)
+    
+);
+
+-- create department table with constraints
+create table dept(
+    deptno number(2) primary key,
+    dname varchar2(75) not null
+);
+
+
+-- see the constraints in the users schema
+desc user_constraints;
+select constraint_name, constraint_type, search_condition from user_constraints where lower(table_name) = 'emp'; 
+
+select constraint_name, constraint_type from user_constraints where lower(table_name) = 'emp'; 
+
+-- the system assigns a name to constraint if unnamed
+
+-- insert department
+insert into dept values(10,'Sales');
+-- insert employee
+insert into emp values(100, 'John', 'test@t.c',1000,20);
+
+drop table emp;
+drop table dept;
+
+-----------------
+desc user_tables;
+select table_name from user_tables;
+
 
