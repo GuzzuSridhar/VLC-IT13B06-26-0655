@@ -23,5 +23,43 @@ drop table high_sal_emp;
 drop table avg_sal_emp;
 
 
+------------------------------------------------------------------------------------------
+
+-- flashback query
+
+-- reveal the historic information of a column[s] in a table
+
+/*
+Select <Column_list> 
+from <table_name>
+AS OF TIMESTAMP (SYSTIMESTAMP - INTERVAL <Interval>);
+*/
+
+
+-- 10 minutes earlier
+select first_name, salary from employees 
+AS OF timestamp (systimestamp - interval '10' minute);
+
+-- 1 day earlier
+select first_name, salary from employees 
+AS OF timestamp (systimestamp - interval '1' day);
+
+-- As of a historic custom date
+select first_name, salary from employees 
+AS OF timestamp to_timestamp('2026-12-07 06:30:33','YYYY-MM-DD HH24:MI:SS');
+
+-- report using set operators
+
+update employees set salary=10000 where lower(first_name) = 'john';
+
+commit;
+
+select first_name, salary from employees 
+minus
+select first_name, salary from employees 
+AS OF timestamp (systimestamp - interval '1' minute);
+
+
+
 
 
