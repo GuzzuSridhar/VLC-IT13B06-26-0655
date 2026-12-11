@@ -59,6 +59,30 @@ minus
 select first_name, salary from employees 
 AS OF timestamp (systimestamp - interval '1' minute);
 
+---------------------------------------------------------------------------------
+-- Merge (UPSERT -> update or Insert)
+
+-- create target table
+create table emp (emp_id number(2) primary key, fname varchar2(20), salary number(8,2));
+
+-- create source table
+create table emp_updates (eid number(2) , emp_name varchar2(20), salary number(8,2));
+
+--Insert intial target records
+insert into emp values(10,'John',5000);
+insert into emp values(11, 'Smith',6000);
+insert into emp values (12,'David',7000);
+
+--Insert source records
+insert into emp_updates values(11,'Smith',5500);
+insert into emp_updates values(12, 'David',6500);
+insert into emp_updates values (14,'Robert',7000);
+
+commit;
+
+select * from emp order by emp_id;
+select * from emp_updates order by eid;
+
 
 
 
