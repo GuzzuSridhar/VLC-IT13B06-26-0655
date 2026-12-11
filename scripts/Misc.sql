@@ -17,6 +17,11 @@ Insert ALL
     when salary <= 10000 then into avg_sal_emp(employee_id,salary) values (employee_id,salary)
 select employee_id, salary from employees;
 
+--drop the tables
+
+drop table high_sal_emp;
+drop table avg_sal_emp;
+
 
 
 
