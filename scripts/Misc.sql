@@ -83,6 +83,30 @@ commit;
 select * from emp order by emp_id;
 select * from emp_updates order by eid;
 
+-- Merge
+MERGE into emp T
+USING emp_updates S
+ON (T.emp_id = S.eid)
+WHEN MATCHED THEN
+    UPDATE set T.salary = S.Salary
+WHEN NOT MATCHED THEN
+    INSERT( emp_id, fname, salary)
+    VALUES(S.eid, S.emp_name, S.salary);
+    
+commit;
+
+select * from emp order by emp_id;
+
+--------------------------------------------------
+
+drop table emp;
+drop table emp_updates;
+
+
+
+
+
+
 
 
 
